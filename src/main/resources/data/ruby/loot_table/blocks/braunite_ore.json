@@ -2,19 +2,17 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "name": "main",
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      },
       "rolls": 1,
       "entries": [
         {
           "type": "minecraft:item",
           "name": "ruby:braunite_ore"
         }
-      ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
       ]
     }
-  ]
+  ],
+  "random_sequence": "ruby:blocks/braunite_ore"
 }

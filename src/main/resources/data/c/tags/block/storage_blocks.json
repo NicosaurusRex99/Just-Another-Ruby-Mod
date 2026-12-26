@@ -1,8 +1,8 @@
 {
   "replace": false,
   "values": [
-    "#c:ores/braunite",
-    "#c:ores/opal",
-    "#c:ores/ruby"
+    "#c:storage_blocks/braunite",
+    "#c:storage_blocks/opal",
+    "#c:storage_blocks/ruby"
   ]
 }

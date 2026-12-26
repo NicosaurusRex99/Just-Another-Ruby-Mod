@@ -35,8 +35,6 @@ public class BlockRegistry {
     public static final DeferredBlock<Block> OPAL_BLOCK = createBlock("opal_block", MapColor.COLOR_LIGHT_BLUE, 2, 4, NoteBlockInstrument.CHIME);
     public static final DeferredBlock<Block> RUBY_BLOCK = createBlock("ruby_block", MapColor.COLOR_RED, 2, 4, NoteBlockInstrument.XYLOPHONE);
 
-    // --- Helper for ResourceKeys ---
-
     private static ResourceKey<Block> blockKey(String id) {
         return ResourceKey.create(BuiltInRegistries.BLOCK.key(), Identifier.fromNamespaceAndPath(MODID, id));
     }
@@ -45,18 +43,10 @@ public class BlockRegistry {
         return ResourceKey.create(BuiltInRegistries.ITEM.key(), Identifier.fromNamespaceAndPath(MODID, id));
     }
 
-    // --- Helper for Blocks ---
-
     private static DeferredBlock<Block> createOreBlock(@Nonnull String id, MapColor color, float hardness, float resistance, NoteBlockInstrument sound, boolean fullBlock){
-        BlockBehaviour.Properties blockProps = BlockBehaviour.Properties.of()
-                .setId(blockKey(id)) // Fix for Block
-                .mapColor(color)
-                .instrument(sound)
-                .requiresCorrectToolForDrops()
-                .strength(hardness, resistance);
+        BlockBehaviour.Properties blockProps = BlockBehaviour.Properties.of().setId(blockKey(id)).mapColor(color).instrument(sound).requiresCorrectToolForDrops().strength(hardness, resistance);
 
         DeferredBlock<Block> block;
-
         if(fullBlock){
             block = BLOCKS.register(id, () -> new DropExperienceBlock(UniformInt.of(0, 5), blockProps));
         } else if(id.equals("amethyst")){
@@ -66,25 +56,14 @@ public class BlockRegistry {
         } else {
             block = BLOCKS.register(id, () -> new Block(blockProps.noOcclusion()));
         }
-
-        // Fix for the associated BlockItem
         ItemRegistry.ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties().setId(itemKey(id)).fireResistant()));
-
         return block;
     }
 
     private static DeferredBlock<Block> createBlock(@Nonnull String id, MapColor color, float hardness, float resistance, NoteBlockInstrument instrument){
-        BlockBehaviour.Properties blockProps = BlockBehaviour.Properties.of()
-                .setId(blockKey(id)) // Fix for Block
-                .mapColor(color)
-                .requiresCorrectToolForDrops()
-                .strength(hardness, resistance)
-                .noOcclusion()
-                .instrument(instrument);
+        BlockBehaviour.Properties blockProps = BlockBehaviour.Properties.of().setId(blockKey(id)).mapColor(color).requiresCorrectToolForDrops().strength(hardness, resistance).noOcclusion().instrument(instrument);
 
         DeferredBlock<Block> block = BLOCKS.register(id, () -> new Block(blockProps));
-
-        // Fix for the associated BlockItem
         ItemRegistry.ITEMS.register(id, () -> new BlockItem(block.get(), new Item.Properties().setId(itemKey(id)).fireResistant()));
 
         return block;
